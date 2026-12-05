@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padaria Panitta</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf2;
+            color: #493020;
+        }
+
+        header {
+            background: #5b3825;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .banner {
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            padding: 60px 10%;
+            background: linear-gradient(90deg, #f3dfc4, #fff3df);
+        }
+
+        .banner h2 {
+            font-size: 43px;
+            margin-bottom: 18px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .botao {
+            display: inline-block;
+            background: #9a6238;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .produtos {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .produtos h2 {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .lista {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .produto {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 220px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .produto h3 {
+            margin-bottom: 10px;
+        }
+
+        .produto p {
+            color: #94613c;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #5b3825;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .banner h2 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥖 Padaria Panitta</h1>
+
+    <nav>
+        <a href="/">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
+
+<section class="banner">
+    <div>
+        <h2>O sabor de um bom dia começa aqui!</h2>
+
+        <p>
+            Pães fresquinhos, bolos deliciosos e
+            produtos preparados com carinho.
+            Faça suas compras sem sair de casa!
+        </p>
+
+        <a href="#produtos" class="botao">
+            Conheça nossos produtos
+        </a>
+    </div>
+</section>
+
+<section class="produtos" id="produtos">
+
+    <h2>Nossos produtos</h2>
+
+    <div class="lista">
+
+        {% for produto in produtos %}
+
+            <div class="produto">
+                <h3>{{ produto.nome }}</h3>
+                <p>{{ produto.descricao }}</p>
+                <p>R$ {{ produto.preco }}</p>
+            </div>
+
+        {% empty %}
+
+            <p>Nenhum produto cadastrado no momento.</p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+<footer id="contato">
+    <p>Padaria Panitta - Feito com carinho para você!</p>
+</footer>
+
+</body>
+</html>

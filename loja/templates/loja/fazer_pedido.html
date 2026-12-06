@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazer Pedido - Padaria Panitta</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf2;
+            color: #493020;
+            padding: 30px 15px;
+        }
+
+        header {
+            background: #5b3825;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .formulario {
+            background: white;
+            max-width: 550px;
+            margin: 35px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d6c2ae;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #9a6238;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5b3825;
+        }
+
+        .voltar {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #9a6238;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🥖 Padaria Panitta</h1>
+    <p>Faça seu pedido sem sair de casa!</p>
+</header>
+
+<div class="formulario">
+
+    <h2>Faça seu pedido</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="nome">Nome completo:</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="telefone">Telefone:</label>
+        <input type="tel" id="telefone" name="telefone" required>
+
+        <label for="tipo_recebimento">Como deseja receber o pedido?</label>
+        <select id="tipo_recebimento" name="tipo_recebimento" required>
+            <option value="">Selecione uma opção</option>
+            <option value="entrega">Entrega em casa</option>
+            <option value="retirada">Retirada na padaria</option>
+        </select>
+
+        <div id="campo-endereco">
+            <label for="endereco">Endereço de entrega:</label>
+            <textarea id="endereco" name="endereco" rows="3"></textarea>
+        </div>
+
+        <label for="produto">Escolha o produto:</label>
+        <select id="produto" name="produto" required>
+            <option value="">Selecione um produto</option>
+
+            {% for produto in produtos %}
+                <option value="{{ produto.id }}">
+                    {{ produto.nome }} - R$ {{ produto.preco }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" name="quantidade"
+               min="1" value="1" required>
+
+        <button type="submit">Enviar pedido</button>
+    </form>
+
+    <a href="/" class="voltar">Voltar para a página inicial</a>
+
+</div>
+
+<script>
+    const tipoRecebimento = document.getElementById('tipo_recebimento');
+    const endereco = document.getElementById('endereco');
+    const campoEndereco = document.getElementById('campo-endereco');
+
+    function atualizarEndereco() {
+        const entrega = tipoRecebimento.value === 'entrega';
+
+        campoEndereco.style.display = entrega ? 'block' : 'none';
+        endereco.required = entrega;
+
+        if (!entrega) {
+            endereco.value = '';
+        }
+    }
+
+    tipoRecebimento.addEventListener('change', atualizarEndereco);
+    atualizarEndereco();
+</script>
+
+</body>
+</html>
